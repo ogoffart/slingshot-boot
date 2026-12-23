@@ -362,7 +362,9 @@ export component FilesScreen inherits Rectangle {
                     Rectangle {
                         border-radius: Theme.radius;
                         background: Theme.surface-raised;
-                        border-width: scope.has-focus ? 2px : 0px;
+                        // The focus shows on the current row; on the list
+                        // only while it has none.
+                        border-width: scope.has-focus && root.rows.length == 0 ? 2px : 0px;
                         border-color: Theme.accent;
                         clip: true;
                         // The current row's menu: a right click on a row (selected
@@ -417,7 +419,7 @@ export component FilesScreen inherits Rectangle {
                                 accessible-item-selectable: true;
                                 accessible-item-selected: i == Explorer.current;
                                 background: i == Explorer.current ? Theme.surface-strong : touch.has-hover ? Theme.surface : transparent;
-                                border-width: i == Explorer.current ? 2px : 0px;
+                                border-width: i == Explorer.current && scope.has-focus ? 2px : 0px;
                                 border-color: Theme.accent;
                                 border-radius: Theme.radius;
                                 touch := TouchArea {

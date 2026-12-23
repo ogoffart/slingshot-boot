@@ -552,6 +552,8 @@ export component AppWindow inherits Window {
             settings-section: settings.section;
             system-scrolls: system-screen.scrolls;
             can-save-log: root.can-save-log;
+            text-open: Explorer.kind == "text";
+            text-writable: Explorer.writable;
         }
     }
 
