@@ -121,7 +121,9 @@ export component Button inherits Rectangle {
     property <color> rest: primary ? Theme.accent : Theme.frosted ? Theme.surface.with-alpha(0.7) : transparent;
     property <color> hovered: primary ? Theme.accent.brighter(0.1) : Theme.surface-raised;
     property <color> pressed: primary ? Theme.accent.darker(0.15) : Theme.surface-strong;
-    background: !enabled ? (primary ? Theme.accent.with-alpha(0.35) : transparent)
+    // Disabled primary: a faint accent, its label muted (black on a faded
+    // accent was hard to read in the dark theme).
+    background: !enabled ? (primary ? Theme.accent.with-alpha(0.15) : transparent)
         : pressed.mix(hovered.mix(rest, hover-fade), press-fade);
 
     focus-ring := Rectangle {
@@ -153,8 +155,8 @@ export component Button inherits Rectangle {
             vertical-alignment: center;
             font-size: root.small ? 13px : 14px;
             font-weight: 600;
-            color: root.primary ? Theme.on-accent.with-alpha(root.enabled ? 1 : 0.6)
-                : root.danger ? Theme.danger
+            color: root.primary ? (root.enabled ? Theme.on-accent : Theme.text-muted)
+                : root.danger ? Theme.danger.with-alpha(root.enabled ? 1 : 0.4)
                 : root.enabled ? Theme.text-soft : Theme.text-muted.with-alpha(0.6);
         }
     }
