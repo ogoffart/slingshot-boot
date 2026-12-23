@@ -475,8 +475,11 @@ export component FilesScreen inherits Rectangle {
                                             color: row.file ? Theme.accent : row.dim ? Theme.text-muted : Theme.text-soft;
                                         }
                                     }
+                                    // The name before the details: they
+                                    // are cut first.
                                     Text {
                                         horizontal-stretch: 1;
+                                        min-width: min(self.preferred-width, 180px);
                                         text: row.name;
                                         font-size: 14px;
                                         font-weight: i == Explorer.current ? 600 : 400;

@@ -71,7 +71,9 @@ export component Footer inherits Rectangle {
         if root.screen == 1 && root.can-save-log: KeyChip { key: "F12"; label: @tr("Save log"); }
         if root.screen != 0: KeyChip { key: @tr("Esc"); label: @tr("Back to boot"); }
     }
+    // Hidden when the hints would reach it (a small screen, many hints).
     made-with := MadeWithSlint {
+        visible: hints.x + hints.width + 20px <= self.x;
         x: parent.width - 40px - self.preferred-width;
         width: self.preferred-width;
         height: parent.height;

@@ -233,7 +233,11 @@ component BootCard inherits BootItem {
                     font-size: 13px;
                     color: root.focused ? Theme.badge-text : Theme.text-muted;
                     horizontal-alignment: center;
+                    // Two lines at most: a kernel's version, what tells two
+                    // entries of the same system apart, stays whole.
+                    wrap: word-wrap;
                     overflow: elide;
+                    max-height: 34px;
                 }
             }
         }

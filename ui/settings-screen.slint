@@ -930,8 +930,11 @@ export component SettingsScreen inherits Rectangle {
                     HorizontalLayout {
                         spacing: 12px;
                         alignment: start;
+                        // Narrower when the screen is (800 × 600): Apply
+                        // stays in the panel.
                         mode-picker := StepPicker {
-                            width: root.control-width;
+                            preferred-width: root.control-width;
+                            min-width: 240px;
                             text: SettingsPage.mode-label + (SettingsPage.mode-is-current ? @tr("  (current)") : "");
                             step(d) => {
                                 if d < 0 {
@@ -966,6 +969,7 @@ export component SettingsScreen inherits Rectangle {
                             : @tr("Applied right away. Reverts after 10 s unless you keep it.");
                         font-size: 13px;
                         color: Theme.text-muted;
+                        wrap: word-wrap;
                     }
                 }
             }
