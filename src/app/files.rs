@@ -394,7 +394,7 @@ impl Files {
                 let (detail, kind, file, dim) = match &node.what {
                     What::Volume(v) => (self.volumes[*v].detail.clone(), self.volumes[*v].kind, false, false),
                     What::Unreadable(v) => (self.unreadable[*v].detail.clone(), self.unreadable[*v].kind, false, true),
-                    What::Entry { entry, .. } if entry.is_dir => (String::new(), "folder", false, entry.hidden),
+                    What::Entry { entry, .. } if entry.is_dir => (String::new(), if node.expanded { "folder-open" } else { "folder" }, false, entry.hidden),
                     What::Entry { entry, .. } => (super::format_file_size(entry.size), row_kind(entry), true, entry.hidden),
                 };
                 TreeRow {
@@ -887,8 +887,10 @@ pub fn wire(ui: &AppWindow, backend: Rc<dyn Backend>, actions: Actions) {
                 Ok(()) => {
                     log::info!("files: saved {} on disk {} ({} bytes)", o.path, o.volume, data.len());
                     (actions.show_status)(&trf("Saved {}", &[&o.name]));
-                    let (volume, path) = (o.volume, o.path.clone());
+                    let (volume, path, size) = (o.volume, o.path.clone(), data.len() as u64);
                     o.data = data;
+                    // Its new size, under its name.
+                    ui.global::<Explorer>().set_about(f.about(volume, &path, size).into());
                     ui.global::<Explorer>().set_dirty(false);
                     f.refresh_entry(&*backend, volume, &path);
                     f.show(&ui, &*backend, current(&ui));
