@@ -7,7 +7,7 @@ pick with the keyboard, a mouse, a touchpad or a touch screen. It's written in
 [Rust](https://www.rust-lang.org) with [Slint](https://slint.dev), and runs
 right on the firmware.
 
-https://github.com/user-attachments/assets/e7206b0e-a50d-4cc1-a8d7-2d55f78f3529
+https://github.com/user-attachments/assets/0c781119-c4b7-4992-83e4-bc48cbd8a13c
 
 - Unlocks LUKS2 encrypted disks before Linux starts, deriving the key from the passphrase only once
   ([setup](docs/encrypted-disks.md))
